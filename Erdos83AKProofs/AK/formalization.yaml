@@ -1,0 +1,115 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 83: Ahlswede–Khachatrian Complete Intersection Theorem"
+  description: >-
+    Proves the Ahlswede–Khachatrian Complete Intersection Theorem (1997): for 2 ≤ t ≤ k ≤ m,
+    every k-uniform t-intersecting family F of subsets of [m] has cardinality at most that of
+    some canonical Frankl family F_{t, r} = {A ⊆ [m] : |A| = k ∧ |A ∩ [0, t + 2r)| ≥ t + r}.
+    Formalized in Lean 4 via left-compression (UV.compression), minimal generating sets,
+    Ahlswede–Khachatrian pair-swap and coordinate-averaging pushing–pulling, complementation
+    duality, and shifting Erdős–Ko–Rado at the boundary m = 2k - t + 1.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 83"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/83"
+    type: "web discussion"
+    location: "Problem 83"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 83 and records its generalization by Ahlswede and Khachatrian (1997).
+  - title: "The complete intersection theorem for systems of finite sets"
+    authors:
+      - "Rudolf Ahlswede"
+      - "Levon H. Khachatrian"
+    id: "https://doi.org/10.1006/eujc.1995.0092"
+    type: "paper"
+    location: "Main Theorem (Complete Intersection Theorem)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes that every k-uniform t-intersecting family on [m] has cardinality at most
+      max_r |F_{t, r}| using left-compression and generating-set pushing–pulling.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/83.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/83.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos83.erdos_83.variants.ahlswede_khachatrian` verbatim from this file at commit
+      e1528c85 and provides a sorry-free proof depending only on Mathlib v4.36.0.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+
+status:
+  scope: >-
+    Proves `Erdos83.erdos_83.variants.ahlswede_khachatrian` in full generality across all
+    parameter regimes (2 ≤ t ≤ k ≤ m) using pure elementary finite-set combinatorics with zero
+    sorries and only standard Lean axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos83.erdos_83.variants.ahlswede_khachatrian"
+      file: "Erdos83AKProofs/AK/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos83AKProofs/AK/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Literature alignment, multi-module architecture, Lean 4 formalization, and red-team audit
+        conducted with Antigravity under strict Lean v4.36.0 compiler verification
+        (`-Dwarn.sorry=true -DwarningAsError=true`), directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Ahlswede and Khachatrian (1997).
+
+fidelity:
+  divergences: >-
+    None. The theorem signature `Erdos83.erdos_83.variants.ahlswede_khachatrian` is copied
+    verbatim from upstream `FormalConjectures/ErdosProblems/83.lean` at commit e1528c85 with zero
+    custom prerequisite definitions.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true -Dpp.unicode.fun=true
+    -DautoImplicit=false -DrelaxedAutoImplicit=false`) and `#print axioms`. No independent human
+    peer review is claimed.
+
+alignment:
+  namespace: "Erdos83"
+  statements:
+    - source: >-
+        Ahlswede–Khachatrian (1997): Complete Intersection Theorem for k-uniform t-intersecting
+        set families.
+      lean: "Erdos83.erdos_83.variants.ahlswede_khachatrian"
+      module: "Erdos83AKProofs.AK.Solution"
+      status: "proved"

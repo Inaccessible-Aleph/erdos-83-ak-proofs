@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos83AKProofs.AK.Challenge",
+  "solution_module": "Erdos83AKProofs.AK.Solution",
+  "theorem_names": [
+    "Erdos83.erdos_83.variants.ahlswede_khachatrian"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
